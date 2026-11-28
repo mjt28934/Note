@@ -4,8 +4,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersionName = providers.gradleProperty("appVersionName").orElse("0.1").get()
-val appVersionCode = providers.gradleProperty("appVersionCode").orElse("1").get().toInt()
+val appVersionName = providers.gradleProperty("appVersionName").orElse("0.2").get()
+val appVersionCode = providers.gradleProperty("appVersionCode").orElse("200").get().toInt()
 val releaseKeyPath = System.getenv("ANDROID_KEYSTORE_PATH")
 val releaseKeyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")

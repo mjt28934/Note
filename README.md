@@ -9,6 +9,7 @@ A small, offline-first Android notetaker. Notes stay in the app's private SQLite
 - Pin important notes
 - Delete notes with a confirmation
 - Responsive note cards and a distraction-free editor
+- Dark appearance by default with matching adaptive and themed app icons
 - Android 8.0 (API 26) and later
 
 ## Build
@@ -23,4 +24,4 @@ Without signing variables, the APK is unsigned. Set `ANDROID_KEYSTORE_PATH`, `AN
 
 ## GitHub release
 
-Push the `v0.1` tag. The included GitHub Actions workflow builds the release APK and attaches it to a GitHub Release.
+Push a version tag such as `v0.2`. The included GitHub Actions workflow builds a signed release APK and attaches it to a GitHub Release.

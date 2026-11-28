@@ -26,12 +26,16 @@ jobs:
       - name: Build release APK
         env:
           TAG: ${{ github.ref_name }}
-          BUILD_NUMBER: ${{ github.run_number }}
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/pocket-notes-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease -PappVersionName="${TAG#v}" -PappVersionCode="$BUILD_NUMBER"
+        run: |
+          VERSION="${TAG#v}"
+          IFS=. read -r MAJOR MINOR PATCH_VERSION <<< "$VERSION"
+          PATCH_VERSION="${PATCH_VERSION:-0}"
+          VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH_VERSION))
+          ./gradlew assembleRelease -PappVersionName="$VERSION" -PappVersionCode="$VERSION_CODE"
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
