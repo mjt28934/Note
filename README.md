@@ -24,4 +24,4 @@ Without signing variables, the APK is unsigned. Set `ANDROID_KEYSTORE_PATH`, `AN
 
 ## GitHub release
 
-Push a version tag such as `v0.2`. The included GitHub Actions workflow builds a signed release APK and attaches it to a GitHub Release.
+Push a version tag such as `v0.3`. The included GitHub Actions workflow builds a signed release APK and attaches it to a GitHub Release.
