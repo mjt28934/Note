@@ -1,4 +1,6 @@
 <resources>
+    <!-- Navigation-bar icon appearance is set from code (WindowCompat), which
+         handles API 26 without needing API 27-only style attributes. -->
     <style name="Theme.PocketNotes" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowBackground">@color/app_background</item>
@@ -6,7 +8,6 @@
         <item name="android:statusBarColor">@color/app_background</item>
         <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowNoTitle">true</item>
     </style>
